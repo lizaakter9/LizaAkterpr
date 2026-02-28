@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liza Akter | Digital Marketing Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #e0e5ec;
+            --shadow-light: #ffffff;
+            --shadow-dark: #a3b1c6;
+            --primary: #3b82f6;
+            --accent: #8b5cf6;
+        }
+        body {
+            background-color: var(--bg);
+            font-family: 'Inter', sans-serif;
+            color: #4a5568;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .neu-flat {
+            background: var(--bg);
+            box-shadow: 9px 9px 16px var(--shadow-dark), -9px -9px 16px var(--shadow-light), inset 0px 0px 0px transparent;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .neu-flat:hover {
+            box-shadow: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light), inset 2px 2px 4px rgba(255, 255, 255, 0.6);
+            transform: translateY(-5px);
+        }
+        .neu-inset {
+            background: var(--bg);
+            box-shadow: inset 6px 6px 12px var(--shadow-dark), inset -6px -6px 12px var(--shadow-light);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neu-pressed {
+            background: var(--bg);
+            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+            border-radius: 16px;
+        }
+        .neu-button {
+            background: linear-gradient(145deg, #f0f4f8, #d9e2ec);
+            box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .neu-button:hover {
+            box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+            transform: translateY(-3px);
+        }
+        .neu-button:active {
+            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+            transform: translateY(1px);
+        }
+        .neu-button-primary {
+            background: linear-gradient(145deg, #3b82f6, #2563eb);
+            color: white;
+            box-shadow: 6px 6px 12px rgba(59, 130, 246, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.8);
+        }
+        .neu-button-primary:hover {
+            box-shadow: 8px 8px 16px rgba(59, 130, 246, 0.4), -8px -8px 16px rgba(255, 255, 255, 0.9);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .text-gradient-primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.6); }
+        }
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        .glow {
+            animation: glow 3s ease-in-out infinite;
+        }
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+            border-radius: 10px;
+            border: 2px solid var(--bg);
+        }
+        section {
+            padding: 100px 20px;
+            position: relative;
+        }
+        .bg-dots {
+            background-image: radial-gradient(rgba(59, 130, 246, 0.1) 2px, transparent 2px);
+            background-size: 40px 40px;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .progress-bar {
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        .neu-button.active {
+            background: linear-gradient(145deg, #3b82f6, #2563eb);
+            color: white;
+            box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.1), inset -4px -4px 8px rgba(255, 255, 255, 0.5);
+        }
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        .project-card .neu-flat {
+            height: 100%;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#8b5cf6',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'spin': 'spin 1s linear infinite'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dots">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-10 w-72 h-72 rounded-full bg-gradient-to-r from-blue-200/20 to-purple-200/20 blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 rounded-full bg-gradient-to-r from-cyan-200/20 to-blue-200/20 blur-3xl"></div>
+    </div>
+  
+    <nav class="fixed top-0 w-full z-50 px-4 md:px-8 py-4">
+        <div class="max-w-7xl mx-auto backdrop-blur-md bg-white/70 shadow-lg border border-white/20 rounded-2xl md:rounded-full px-6 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-4 group cursor-pointer">
+                    <div class="w-11 h-11 neu-inset flex items-center justify-center rounded-xl transition-all duration-300 group-hover:rotate-6">
+                        <i class="bi bi-megaphone text-xl text-blue-600"></i> 
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 class="text-xl font-black tracking-tight bg-gradient-to-r from-blue-700 via-purple-600 to-blue-600 bg-clip-text text-transparent uppercase">
+                            Liza Akter
+                        </h1>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest -mt-0.5">Digital Marketing</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-2">
+                    <a href="#home" class="px-4 py-2 text-sm font-bold text-gray-600 hover:text-blue-600 rounded-full transition-all duration-300 hover:bg-blue-50/50">Home</a>
+                    <a href="#about" class="px-4 py-2 text-sm font-bold text-gray-700 hover:text-blue-600 rounded-full transition-all duration-300 hover:bg-blue-50/50">About</a>
+                    <a href="#skills" class="px-4 py-2 text-sm font-bold text-gray-700 hover:text-blue-600 rounded-full transition-all duration-300 hover:bg-blue-50/50">Skills</a>
+                    <a href="#projects" class="px-4 py-2 text-sm font-bold text-gray-700 hover:text-blue-600 rounded-full transition-all duration-300 hover:bg-blue-50/50">Projects</a>
+                    <div class="h-6 w-[1px] bg-gray-200 mx-2"></div> 
+                    <a href="#contact" class="px-6 py-2.5 bg-blue-600 text-white text-sm font-bold rounded-full shadow-lg shadow-blue-200 hover:bg-blue-700 hover:shadow-blue-300 transition-all duration-300 active:scale-95">
+                        Contact Me
+                    </a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-gray-100 text-blue-600 active:scale-90 transition-transform">
+                    <i class="bi bi-grid-fill text-xl"></i>
+                </button>
+            </div>
+            <div id="mobileMenu" class="hidden md:hidden absolute top-20 left-4 right-4 p-4 bg-white/95 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-3xl overflow-hidden transition-all duration-300">
+                <div class="grid grid-cols-2 gap-3 font-bold">
+                    <a href="#home" class="p-4 bg-gray-50 rounded-2xl text-gray-700 flex flex-col gap-2 active:bg-blue-50"><i class="bi bi-house text-blue-600 text-xl"></i> Home</a>
+                    <a href="#about" class="p-4 bg-gray-50 rounded-2xl text-gray-700 flex flex-col gap-2 active:bg-blue-50"><i class="bi bi-person text-blue-600 text-xl"></i> About</a>
+                    <a href="#skills" class="p-4 bg-gray-50 rounded-2xl text-gray-700 flex flex-col gap-2 active:bg-blue-50"><i class="bi bi-gear text-blue-600 text-xl"></i> Skills</a>
+                    <a href="#projects" class="p-4 bg-gray-50 rounded-2xl text-gray-700 flex flex-col gap-2 active:bg-blue-50"><i class="bi bi-collection text-blue-600 text-xl"></i> Projects</a>
+                    <a href="#contact" class="col-span-2 p-4 bg-blue-600 text-white rounded-2xl flex items-center justify-center gap-3"><i class="bi bi-chat-dots"></i> Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <br><br>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 neu-flat px-4 py-2">
+                            <div class="w-2 h-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 animate-pulse"></div><br>
+                            <span class="text-sm font-semibold text-gradient">Digital Marketing Professional</span>
+                        </div>
+                        <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                            <span class="text-gray-800">I am </span>
+                            <span class="text-gradient">Liza Akter</span>
+                        </h1>
+                        <p class="text-xl text-gray-600 leading-relaxed">
+                           I'm a Professional Digital Marketing expert with over <span id="expYears">3</span> years of experience in crafting data-driven strategies, growing brands, and engaging audiences. I specialize in SEO, social media management, and content marketing to help businesses thrive online.
+                        </p>
+                    </div>
+                    <!-- Stats (auto updated via js) -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="neu-flat p-6 text-center">
+                            <div class="text-3xl font-bold text-gradient-primary mb-2" id="expYearsStat">3+</div>
+                            <div class="text-sm text-gray-500">Years Experience</div>
+                        </div>
+                        <div class="neu-flat p-6 text-center">
+                            <div class="text-3xl font-bold text-gradient-primary mb-2">50+</div>
+                            <div class="text-sm text-gray-500">Campaigns Run</div>
+                        </div>
+                        <div class="neu-flat p-6 text-center">
+                            <div class="text-3xl font-bold text-gradient-primary mb-2">30+</div>
+                            <div class="text-sm text-gray-500">Happy Clients</div>
+                        </div>
+                    </div>
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="neu-button-primary px-8 py-4 rounded-xl font-semibold flex items-center gap-3 group">
+                            <i class="bi bi-eye group-hover:scale-110 transition-transform"></i> View My Work
+                        </a>
+                        <a href="#contact" class="neu-button px-8 py-4 rounded-xl font-semibold text-blue-600 flex items-center gap-3 group">
+                            <i class="bi bi-chat-dots group-hover:scale-110 transition-transform"></i> Contact
+                        </a>
+                    </div>
+                </div>
+                <!-- Right Profile (using a professional digital marketing related placeholder, but kept neutral) -->
+                <div class="relative">
+                    <div class="relative mx-auto w-80 h-80 md:w-96 md:h-96">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full blur-3xl opacity-20 floating"></div>
+                        <div class="relative w-full h-full neu-flat rounded-full p-6 md:p-8">
+                            <div class="w-full h-full neu-inset rounded-full overflow-hidden flex items-center justify-center relative">
+                                <div class="w-full h-full flex items-center justify-center">
+                                    <!-- Female silhouette / marketing-themed image (placeholder, keep neutral) -->
+                                    <img src="https://i.postimg.cc/HszyPt1X/Lizadmg.jpg" alt="Liza Akter Profile" class="w-full h-full object-cover block">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 neu-flat w-16 h-16 flex items-center justify-center text-blue-600 floating" style="animation-delay: 1s;">
+                            <i class="bi bi-graph-up-arrow text-2xl"></i>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 neu-flat w-16 h-16 flex items-center justify-center text-purple-600 floating" style="animation-delay: 2s;">
+                            <i class="bi bi-megaphone text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="neu-flat p-8 md:p-12">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8">
+                        <div>
+                            <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gradient">About Me</h2>
+                            <p class="text-gray-600 leading-relaxed text-lg">
+                               I'm a dedicated Digital Marketing specialist with over <span id="expYearsAbout">3</span> years of experience helping brands grow their online presence. My journey started with a deep curiosity about how algorithms and human behavior intersect. Today, I craft strategies that blend creativity with analytics—from SEO and content marketing to social media management. I believe in building authentic connections between brands and their audiences.
+                               <br/><br/>
+                               I'm committed to delivering measurable results. Whether it's increasing organic traffic, boosting engagement, or running high-converting ad campaigns, I handle every project with precision and a data-backed approach. Let's turn your digital presence into a powerful asset.
+                            </p>
+                        </div>
+                        <!-- Personal Info (auto age and exp) -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="neu-inset p-5 rounded-2xl">
+                                <div class="text-xs text-gray-500 uppercase mb-2">Date of Birth</div>
+                                <div class="font-bold text-gray-800">08 April 2001</div>
+                            </div>
+                            <div class="neu-inset p-5 rounded-2xl">
+                                <div class="text-xs text-gray-500 uppercase mb-2">Age</div>
+                                <div class="font-bold text-gray-800" id="ageDisplay">24 years</div>
+                            </div>
+                            <div class="neu-inset p-5 rounded-2xl col-span-2">
+                                <div class="text-xs text-gray-500 uppercase mb-2">Experience</div>
+                                <div class="font-bold text-gray-800" id="expDisplay">3+ years (Digital Marketing)</div>
+                            </div>
+                        </div>
+                        <!-- Special Message -->
+                        <div class="neu-inset p-6 rounded-2xl">
+                            <div class="flex items-center gap-3 mb-4">
+                                <i class="bi bi-chat-square-quote text-2xl text-blue-600"></i>
+                                <h4 class="font-bold text-lg text-gray-800">Special Message</h4>
+                            </div>
+                            <p class="text-gray-600 italic">Your brand's story deserves to be heard. I combine marketing psychology with the latest digital tools to create campaigns that don't just reach people—they resonate with them. Let's build something impactful together.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- My Services (expanded to digital marketing) -->
+                    <div class="neu-inset p-8 rounded-3xl shadow-sm border border-gray-100">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="p-2 bg-blue-50 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-xl text-gray-800 tracking-tight">My Services</h4>
+                        </div>
+                        <!-- service list expanded for digital marketing -->
+                        <div class="space-y-2">
+                            <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-white/50 transition-colors">
+                                <div class="w-2.5 h-2.5 rounded-full bg-blue-500 mt-2 shadow-[0_0_8px_rgba(59,130,246,0.5)]"></div>
+                                <div><div class="font-bold text-gray-700">Search Engine Optimization (SEO)</div><p class="text-xs text-gray-500 mt-1">On-page, off-page, technical SEO & keyword strategy.</p></div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-white/50 transition-colors">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-blue-500 mt-2 shadow-[0_0_8px_rgba(59,130,246,0.5)]"></div>
+                                    <div><div class="font-bold text-gray-700">Social Media Marketing</div><p class="text-xs text-gray-500 mt-1">Organic growth & paid campaigns (FB/IG/LinkedIn).</p></div>
+                                </div>
+                                <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-white/50 transition-colors">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-pink-500 mt-2 shadow-[0_0_8px_rgba(236,72,153,0.5)]"></div>
+                                    <div><div class="font-bold text-gray-700">Content Marketing</div><p class="text-xs text-gray-500 mt-1">Blog writing, video scripts, and content calendars.</p></div>
+                                </div>
+                                <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-white/50 transition-colors">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-orange-500 mt-2 shadow-[0_0_8px_rgba(249,115,22,0.5)]"></div>
+                                    <div><div class="font-bold text-gray-700">PPC & Google Ads</div><p class="text-xs text-gray-500 mt-1">High-ROI ad campaigns across search & display.</p></div>
+                                </div>
+                                <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-white/50 transition-colors">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-teal-500 mt-2 shadow-[0_0_8px_rgba(20,184,166,0.5)]"></div>
+                                    <div><div class="font-bold text-gray-700">Email Marketing</div><p class="text-xs text-gray-500 mt-1">Newsletters, automation flows, and lead nurturing.</p></div>
+                                </div>
+                                <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-white/50 transition-colors">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-green-500 mt-2 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
+                                    <div><div class="font-bold text-gray-700">Analytics & Reporting</div><p class="text-xs text-gray-500 mt-1">Data-driven insights, GA4, and custom dashboards.</p></div>
+                                </div>
+                                <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-white/50 transition-colors">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-red-500 mt-2 shadow-[0_0_8px_rgba(239,68,68,0.5)]"></div>
+                                    <div><div class="font-bold text-gray-700">Influencer Marketing</div><p class="text-xs text-gray-500 mt-1">Partnerships and campaign management.</p></div>
+                                </div>
+                                <!-- additional services -->
+                                <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-white/50 transition-colors">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-purple-500 mt-2 shadow-[0_0_8px_rgba(147,51,234,0.5)]"></div>
+                                    <div><div class="font-bold text-gray-700">Brand Strategy</div><p class="text-xs text-gray-500 mt-1">Positioning, voice, and visual identity.</p></div>
+                                </div>
+                                <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-white/50 transition-colors">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-indigo-500 mt-2 shadow-[0_0_8px_rgba(79,70,229,0.5)]"></div>
+                                    <div><div class="font-bold text-gray-700">Conversion Rate Optimization</div><p class="text-xs text-gray-500 mt-1">A/B testing, landing page optimization.</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section (adapted to digital marketing tools) -->
+    <section id="skills" class="relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gradient">Skills & Tools</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">My expertise in modern digital marketing & analytics</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- skill cards adapted to marketing -->
+                <div class="neu-flat p-8 text-center group"><div class="w-20 h-20 neu-inset rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform"><i class="bi bi-google text-3xl bg-gradient-to-r from-blue-600 to-indigo-700 bg-clip-text text-transparent"></i></div><h4 class="font-bold text-lg mb-4 text-gray-800">Google Analytics & Ads</h4><div class="relative"><div class="w-full h-3 neu-inset rounded-full overflow-hidden mb-2"><div class="h-full bg-gradient-to-r from-blue-600 to-indigo-700 rounded-full progress-bar" style="width: 95%"></div></div><div class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-700 bg-clip-text text-transparent">95%</div></div></div>
+                <div class="neu-flat p-8 text-center group"><div class="w-20 h-20 neu-inset rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform"><i class="bi bi-facebook text-3xl bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-transparent"></i></div><h4 class="font-bold text-lg mb-4 text-gray-800">FB/IG Ads Manager</h4><div class="relative"><div class="w-full h-3 neu-inset rounded-full overflow-hidden mb-2"><div class="h-full bg-gradient-to-r from-pink-500 to-purple-600 rounded-full progress-bar" style="width: 92%"></div></div><div class="text-xl font-bold bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-transparent">92%</div></div></div>
+                <div class="neu-flat p-8 text-center group"><div class="w-20 h-20 neu-inset rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform"><i class="bi bi-bar-chart-steps text-3xl bg-gradient-to-r from-green-500 to-emerald-600 bg-clip-text text-transparent"></i></div><h4 class="font-bold text-lg mb-4 text-gray-800">SEO (Ahrefs, SEMrush)</h4><div class="relative"><div class="w-full h-3 neu-inset rounded-full overflow-hidden mb-2"><div class="h-full bg-gradient-to-r from-green-500 to-emerald-600 rounded-full progress-bar" style="width: 88%"></div></div><div class="text-xl font-bold bg-gradient-to-r from-green-500 to-emerald-600 bg-clip-text text-transparent">88%</div></div></div>
+                <div class="neu-flat p-8 text-center group"><div class="w-20 h-20 neu-inset rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform"><i class="bi bi-envelope-paper text-3xl bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent"></i></div><h4 class="font-bold text-lg mb-4 text-gray-800">Mailchimp / Klaviyo</h4><div class="relative"><div class="w-full h-3 neu-inset rounded-full overflow-hidden mb-2"><div class="h-full bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full progress-bar" style="width: 85%"></div></div><div class="text-xl font-bold bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent">85%</div></div></div>
+                <div class="neu-flat p-8 text-center group"><div class="w-20 h-20 neu-inset rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform"><i class="bi bi-wordpress text-3xl bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent"></i></div><h4 class="font-bold text-lg mb-4 text-gray-800">WordPress / CMS</h4><div class="relative"><div class="w-full h-3 neu-inset rounded-full overflow-hidden mb-2"><div class="h-full bg-gradient-to-r from-orange-500 to-red-500 rounded-full progress-bar" style="width: 80%"></div></div><div class="text-xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">80%</div></div></div>
+                <div class="neu-flat p-8 text-center group"><div class="w-20 h-20 neu-inset rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform"><i class="bi bi-graph-up text-3xl bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"></i></div><h4 class="font-bold text-lg mb-4 text-gray-800">Data Studio / Looker</h4><div class="relative"><div class="w-full h-3 neu-inset rounded-full overflow-hidden mb-2"><div class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full progress-bar" style="width: 82%"></div></div><div class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">82%</div></div></div>
+                <div class="neu-flat p-8 text-center group"><div class="w-20 h-20 neu-inset rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform"><i class="bi bi-palette text-3xl bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent"></i></div><h4 class="font-bold text-lg mb-4 text-gray-800">Canva / Creative</h4><div class="relative"><div class="w-full h-3 neu-inset rounded-full overflow-hidden mb-2"><div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full progress-bar" style="width: 90%"></div></div><div class="text-xl font-bold bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent">90%</div></div></div>
+                <div class="neu-flat p-8 text-center group"><div class="w-20 h-20 neu-inset rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform"><i class="bi bi-tiktok text-3xl bg-gradient-to-r from-indigo-500 to-blue-600 bg-clip-text text-transparent"></i></div><h4 class="font-bold text-lg mb-4 text-gray-800">TikTok Ads</h4><div class="relative"><div class="w-full h-3 neu-inset rounded-full overflow-hidden mb-2"><div class="h-full bg-gradient-to-r from-indigo-500 to-blue-600 rounded-full progress-bar" style="width: 78%"></div></div><div class="text-xl font-bold bg-gradient-to-r from-indigo-500 to-blue-600 bg-clip-text text-transparent">78%</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section (marketing campaigns / case studies) -->
+    <section id="projects" class="py-20 bg-dots">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gradient mb-4">Recent Campaigns</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">A selection of digital marketing campaigns I've led</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- project cards with marketing-related unsplash images -->
+                <div class="group animate-fade-in project-card">
+                    <div class="neu-flat overflow-hidden h-full transition-all duration-300 hover:shadow-xl">
+                        <div class="aspect-video overflow-hidden relative bg-gray-300">
+                            <img src="https://images.unsplash.com/photo-1557838923-2985c318be48?w=800&auto=format&fit=crop" alt="E-commerce SEO" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h5 class="font-bold text-lg text-gray-800 mb-2">E‑commerce SEO Overhaul</h5>
+                            <p class="text-gray-600 text-sm mb-4">Increased organic traffic by 150% in 6 months for an online fashion store.</p>
+                            <div class="flex gap-2 flex-wrap"><span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">SEO</span><span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full">Content</span><span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">Ahrefs</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group animate-fade-in project-card">
+                    <div class="neu-flat overflow-hidden h-full transition-all duration-300 hover:shadow-xl">
+                        <div class="aspect-video overflow-hidden relative bg-gray-300">
+                            <img src="https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?w=800&auto=format&fit=crop" alt="Social Media Growth" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h5 class="font-bold text-lg text-gray-800 mb-2">Instagram Growth Campaign</h5>
+                            <p class="text-gray-600 text-sm mb-4">Grew followers by 40k and engagement 5x for a lifestyle brand.</p>
+                            <div class="flex gap-2 flex-wrap"><span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full">IG Ads</span><span class="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full">Influencer</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group animate-fade-in project-card">
+                    <div class="neu-flat overflow-hidden h-full transition-all duration-300 hover:shadow-xl">
+                        <div class="aspect-video overflow-hidden relative bg-gray-300">
+                            <img src="https://images.unsplash.com/photo-1579275542618-a1dfed5f54ba?w=800&auto=format&fit=crop" alt="Email Marketing" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h5 class="font-bold text-lg text-gray-800 mb-2">Email Automation Flow</h5>
+                            <p class="text-gray-600 text-sm mb-4">Designed a welcome series that boosted conversions by 35%.</p>
+                            <div class="flex gap-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-full">Klaviyo</span><span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">Copywriting</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group animate-fade-in project-card">
+                    <div class="neu-flat overflow-hidden h-full transition-all duration-300 hover:shadow-xl">
+                        <div class="aspect-video overflow-hidden relative bg-gray-300">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop" alt="PPC Campaign" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h5 class="font-bold text-lg text-gray-800 mb-2">Google Ads PPC</h5>
+                            <p class="text-gray-600 text-sm mb-4">Reduced CPA by 40% while doubling leads for a local service.</p>
+                            <div class="flex gap-2 flex-wrap"><span class="text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full">Google Ads</span><span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">Analytics</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group animate-fade-in project-card">
+                    <div class="neu-flat overflow-hidden h-full transition-all duration-300 hover:shadow-xl">
+                        <div class="aspect-video overflow-hidden relative bg-gray-300">
+                            <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?w=800&auto=format&fit=crop" alt="Content Strategy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h5 class="font-bold text-lg text-gray-800 mb-2">Blog Content Strategy</h5>
+                            <p class="text-gray-600 text-sm mb-4">Ranked 15+ keywords on first page within 4 months.</p>
+                            <div class="flex gap-2 flex-wrap"><span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">SEO</span><span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full">WordPress</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group animate-fade-in project-card">
+                    <div class="neu-flat overflow-hidden h-full transition-all duration-300 hover:shadow-xl">
+                        <div class="aspect-video overflow-hidden relative bg-gray-300">
+                            <img src="https://images.unsplash.com/photo-1599658880436-c61792e70672?w=800&auto=format&fit=crop" alt="TikTok Ads" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h5 class="font-bold text-lg text-gray-800 mb-2">TikTok Viral Challenge</h5>
+                            <p class="text-gray-600 text-sm mb-4">Branded challenge reached 2M+ users, 15k UGC videos.</p>
+                            <div class="flex gap-2 flex-wrap"><span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">TikTok Ads</span><span class="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full">Influencer</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section (updated with Liza's details) -->
+    <section id="contact" class="relative py-16 px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="neu-flat p-8 md:p-14 rounded-[2rem] border border-white/20 shadow-xl bg-gray-50/50">
+                <div class="text-center mb-12">
+                    <span class="px-4 py-1.5 bg-blue-50 text-blue-600 text-sm font-bold rounded-full mb-4 inline-block uppercase tracking-wider">Contact Me</span>
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-gray-800 tracking-tight">Let's <span class="text-blue-600">work together</span></h2>
+                    <p class="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">Ready to boost your brand's digital presence? Let's discuss your marketing goals.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <a href="mailto:digitalmarketer.liza@gmail.com" target="_blank" class="neu-button group p-8 rounded-3xl text-center transition-all duration-300 hover:-translate-y-2"><div class="w-16 h-16 neu-inset rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-blue-500 transition-colors"><i class="bi bi-envelope-at text-2xl text-blue-600 group-hover:text-white"></i></div><h4 class="font-bold text-xl text-gray-800 mb-2">Email</h4><p class="text-gray-500 text-sm break-all font-medium">lizadmg@gmail.com</p></a>
+                    <a href="https://wa.me/8801993981337" target="_blank" class="neu-button group p-8 rounded-3xl text-center transition-all duration-300 hover:-translate-y-2"><div class="w-16 h-16 neu-inset rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-green-500 transition-colors"><i class="bi bi-whatsapp text-2xl text-green-600 group-hover:text-white"></i></div><h4 class="font-bold text-xl text-gray-800 mb-2">WhatsApp</h4><p class="text-gray-500 text-sm font-medium">+8801993981337</p></a>
+                    <a href="https://www.facebook.com/LizaAkter630" target="_blank" class="neu-button group p-8 rounded-3xl text-center transition-all duration-300 hover:-translate-y-2"><div class="w-16 h-16 neu-inset rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-blue-700 transition-colors"><i class="bi bi-facebook text-2xl text-blue-700 group-hover:text-white"></i></div><h4 class="font-bold text-xl text-gray-800 mb-2">Facebook</h4><p class="text-gray-500 text-sm font-medium">Liza Akter</p></a>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="neu-inset p-8 rounded-[1.5rem] bg-gradient-to-br from-white/40 to-transparent">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center border-r border-gray-200"><div class="text-3xl font-black text-blue-600 mb-1">50+</div><div class="text-xs uppercase tracking-widest text-gray-500 font-bold">Campaigns Done</div></div>
+                            <div class="text-center"><div class="text-3xl font-black text-blue-600 mb-1">30+</div><div class="text-xs uppercase tracking-widest text-gray-500 font-bold">Happy Clients</div></div>
+                        </div>
+                    </div>
+                    <div class="neu-inset p-8 rounded-[1.5rem] flex flex-col items-center justify-center text-center">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Get In Touch</h3>
+                        <div class="flex items-center gap-2 mb-3 bg-white/50 px-4 py-1.5 rounded-full shadow-sm"><span class="relative flex h-3 w-3"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span><span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span></span><span class="text-sm font-semibold text-gray-700">Available for new projects</span></div>
+                        <p class="text-sm text-gray-500">Let's discuss your ideas today!</p>
+                    </div>
+                </div>
+                <!-- Copyright with dynamic year -->
+                <div class="mt-12 pt-8 border-t border-gray-100 text-center">
+                    <div class="flex items-center justify-center gap-2 text-gray-500 mb-4">
+                        <i class="bi bi-geo-alt-fill text-red-500"></i>
+                        <span class="text-sm font-medium">Kendua, Netrakona, Bangladesh </span>
+                    </div>
+                    <p class="text-xs text-gray-400">Copyright © <span id="currentYear"></span> <span class="text-gray-600 font-bold">Liza Akter</span> • All Rights Reserved</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 neu-button w-12 h-12 rounded-full flex items-center justify-center text-blue-600 opacity-0 transition-opacity"><i class="bi bi-arrow-up"></i></button>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            this.classList.toggle('neu-pressed');
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.style.opacity = window.scrollY > 300 ? '1' : '0';
+        });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('animate-fade-in'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('section, .neu-flat').forEach(el => observer.observe(el));
+
+        // ---------- AUTO UPDATE AGE, EXPERIENCE, COPYRIGHT (based on Liza's DOB) ----------
+        function updateDynamicFields() {
+            const birthDate = new Date(2001, 3, 8); // April 8, 2001 (month is 0-indexed: 3 = April)
+            const now = new Date();
+            
+            // Calculate age
+            let age = now.getFullYear() - birthDate.getFullYear();
+            const m = now.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && now.getDate() < birthDate.getDate())) age--;
+            document.getElementById('ageDisplay').innerText = age + ' years';
+
+            // Experience: started in 2021? (3+ years base)
+            const startYear = 2022;
+            let exp = now.getFullYear() - startYear;
+            if (now.getMonth() < 3) exp = exp - 1; // rough adjustment
+            exp = Math.max(3, exp); // at least 3
+            document.getElementById('expYears').innerText = exp;
+            document.getElementById('expYearsStat').innerText = exp + '+';
+            document.getElementById('expYearsAbout').innerText = exp;
+            document.getElementById('expDisplay').innerHTML = exp + '+ years (Digital Marketing)';
+
+            // Copyright year
+            document.getElementById('currentYear').innerText = now.getFullYear();
+        }
+
+        updateDynamicFields();
+        window.db = null; // clean up any firebase remnant
+        console.log('Auto update active, Liza’s portfolio ready.');
+    </script>
+</body>
+</html>
